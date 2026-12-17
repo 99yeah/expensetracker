@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>main</title>
+        <meta charset="UTF-8">
+        <link rel="stylesheets" href="style.css">
+    </head>
+    <body>
+        <h1>yo wasgood</h1>
+        <a href="/add">Add Task</a> | <a href="/search">Search Tasks</a> | <a href="/export">Export Tasks</a>
+        <ul>
+            {% for expense in expenses %}
+            <li>
+                {{ expense['description'] }} | {{ expense['category'] }} | ₱{{ expense['amount'] }}
+                <a href="/delete/{{ expense['expenseID'] }}">[Delete]</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </body>
+</html>
